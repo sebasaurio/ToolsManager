@@ -79,6 +79,7 @@ REPOS = {
     "sqx-organizer": "VirtualSQX",
     "sqxtools": "SQXTools",
     "trade-to-telegram": "TradeToTelegram",
+    "antigravity-statusline": "antigravity-statusline",
 }
 
 

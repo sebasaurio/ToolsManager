@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p tools-manager/repos
-          for repo in SQXPlugins BlockSettings MetatraderAnalysis VirtualSQX SQXTools TradeToTelegram; do
+          for repo in SQXPlugins BlockSettings MetatraderAnalysis VirtualSQX SQXTools TradeToTelegram antigravity-statusline; do
             dir="tools-manager/repos/$repo"
             if [ ! -d "$dir/.git" ]; then
               echo "Clonando $repo..."

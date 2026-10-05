@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/repos
-          for repo in SQXPlugins BlockSettings MetatraderAnalysis VirtualSQX SQXTools TradeToTelegram; do
+          for repo in SQXPlugins BlockSettings MetatraderAnalysis VirtualSQX SQXTools TradeToTelegram antigravity-statusline; do
             if [ ! -d "/tmp/repos/$repo/.git" ]; then
               echo "Clonando $repo..."
               git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/sebasaurio/$repo.git" \
@@ -54,6 +54,7 @@ jobs:
               "sqx-organizer": "VirtualSQX",
               "sqxtools": "SQXTools",
               "trade-to-telegram": "TradeToTelegram",
+              "antigravity-statusline": "antigravity-statusline",
           }
 
           meta = {}

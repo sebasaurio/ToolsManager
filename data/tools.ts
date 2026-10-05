@@ -294,6 +294,51 @@ export const tools: Tool[] = [
     maturity: "growing",
     needs: ["parsear/analizar .cfx y .sqb", "validar configuración de builder", "detectar inconsistencias", "optimizar con edge finder", "integrar MT5"],
   },
+  {
+    slug: "antigravity-statusline",
+    name: "Antigravity Statusline",
+    type: "script",
+    status: "live",
+    version: "1.0.0",
+    repoUrl: "https://github.com/sebasaurio/antigravity-statusline",
+    typeLabel: { es: "Script / Python", en: "Script / Python" },
+    statusLabel: { es: "En producción", en: "Live" },
+    tagline: {
+      es: "Statusline interactivo para Google Antigravity CLI con cuota 5h/semanal, timers de reset, medidor de tokens y Git.",
+      en: "Interactive statusline for Google Antigravity CLI with 5h/weekly quota, reset timers, token context meter, and Git.",
+    },
+    description: {
+      es: "Script sin dependencias externas (Python stdlib) que se engancha al hook de statusLine de Antigravity CLI. Muestra cuota disponible por ventanas móviles con semáforo dinámico de colores, tiempo restante de reset, medidor visual de context window con capacidad total (1.0M), estado del agente, rama Git y métricas de optimización RTK.",
+      en: "Zero-external-dependency script (Python stdlib) hooking into Antigravity CLI's statusLine. Displays available quota across rolling windows with dynamic traffic-light colors, reset countdowns, visual context window meter with total capacity (1.0M), agent state, Git branch, and RTK optimization metrics.",
+    },
+    highlights: [
+      {
+        es: "Cuota 5h y semanal con semáforo verde/amarillo/rojo y cuenta regresiva de reset",
+        en: "5h and weekly quota with green/yellow/red traffic light and reset countdown",
+      },
+      {
+        es: "Medidor visual de tokens de contexto con capacidad total (ej: 81k/1.0M)",
+        en: "Visual context window meter with total capacity (e.g. 81k/1.0M)",
+      },
+      {
+        es: "Estado de ciclo de vida del agente (Thinking/Working/Editing/Idle) y modelo con esfuerzo de razonamiento",
+        en: "Agent lifecycle state (Thinking/Working/Editing/Idle) and active model with reasoning effort",
+      },
+      {
+        es: "Integración Git con branch activa, indicador dirty y commits adelantados/atrasados",
+        en: "Git integration with active branch, dirty indicator and ahead/behind commits",
+      },
+      {
+        es: "Diseño responsive: recorte dinámico en terminales angostas sin saltos de línea",
+        en: "Responsive design: dynamic trimming on narrow terminals without line wrap",
+      },
+    ],
+    stack: ["Python 3", "Antigravity CLI", "ANSI Escapes", "SQLite (RTK)"],
+    tags: ["Antigravity", "CLI", "Statusline", "Python", "Developer Tools", "AI"],
+    flowStage: "monitoreo",
+    maturity: "core",
+    needs: ["monitorear cuota de Antigravity", "ver uso de tokens en tiempo real", "estado del agente en terminal"],
+  },
 ];
 
 export const siteCopy: Record<
