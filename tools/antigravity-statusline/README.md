@@ -6,10 +6,10 @@
 
 A clean, responsive, zero-external-dependencies statusline script for **Google Antigravity CLI** (`agy`).
 
-It provides real-time visibility into quota consumption, model reasoning state, context window usage, Git repository status, current working directory, and RTK optimization stats.
+It provides real-time visibility into quota consumption, model reasoning state, context window usage, Git repository status, current working directory or git worktree, and RTK optimization stats.
 
 ```text
-⚙ WORKING │ 🤖 Gemini 3.8 Flash (High) │ 📊 [░░░░░░░░] 5% (81.5k/1.0M) │ ⚡ 5h: 74% ⏳2h42m │ Wk: 95% │ ⎇ main* │ 📁 SQXTools
+⚙ WORKING ┃ 🤖 Gemini 3.8 Flash (High) ┃ ctx ▰▱▱▱▱▱▱▱▱▱ 5% (81.5k/1.0M) ┃ ⚡ 5h: 74% ⏳2h42m ┃ Wk: 95% ┃ ⎇ main* ┃ 🌳 edge-lab
 ```
 
 ---
@@ -25,15 +25,16 @@ It provides real-time visibility into quota consumption, model reasoning state, 
     - 🔴 **Red**: Remaining quota < 20%
   - **Multi-Model Support**: Automatically detects and switches between Gemini and 3P (Claude, GPT, etc.) quota buckets.
 - **📊 Visual Context Window Meter**:
-  - Progress bar (`[█░░░░░░░]`) showing token fill percentage.
+  - Progress bar (`▰▰▱▱▱▱▱▱▱▱`) showing token fill percentage.
   - Formatted token counts and max context window size (`81.5k/1.0M`).
 - **🤖 Agent Lifecycle State**:
   - Real-time indicator badges: `⚡ THINKING`, `⚙ WORKING`, `✍ EDITING`, or `● IDLE`.
   - Active model identifier and reasoning effort level (`Gemini 3.8 Flash (High)`).
 - **⎇ Git Repository Integration**:
   - Active branch, uncommitted dirty status (`*`), and ahead/behind upstream commits (`↑1`, `↓2`).
-- **📁 Directory Display**:
-  - Current workspace or folder name.
+- **📁 Directory & Worktree Display**:
+  - Current workspace or folder name (`📁 SQXTools`).
+  - Inside a linked git worktree it shows the worktree name instead (`🌳 edge-lab`).
 - **🛡 RTK Token Savings**:
   - Reads local `history.db` from [RTK](https://github.com/sebasaurio/rtk) if available, displaying total saved tokens and percentage reduction.
 - **📐 Responsive Terminal Auto-Trimming**:
@@ -83,6 +84,12 @@ Antigravity CLI passes session state and telemetry to the command specified in `
 `statusline.py` parses this payload (containing `quota`, `context_window`, `model`, `agent_state`, and `terminal_width`), formats it using standard ANSI escape codes, and prints a single formatted line to standard output (`stdout`).
 
 Zero external Python packages are required (uses only Python standard library: `json`, `os`, `re`, `shutil`, `sqlite3`, `subprocess`, `sys`).
+
+---
+
+## Related
+
+The upstream repo [`antigravity-statusline`](https://github.com/sebasaurio/antigravity-statusline) also ships `claude_statusline.py` (Claude Code, two-line layout) and `codex_statusline.py` (Codex MCP statusline provider) with the same styling and worktree indicator.
 
 ---
 
