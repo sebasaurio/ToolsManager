@@ -51,6 +51,24 @@ def get_git_info(cwd):
             pass
         return None, False, ''
 
+DIMC = '[90m'
+
+def get_worktree_name(cwd):
+    try:
+        res = subprocess.run(
+            ['git', '-C', cwd, 'rev-parse', '--path-format=absolute', '--git-dir', '--git-common-dir', '--show-toplevel'],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, timeout=0.6
+        )
+        lines = res.stdout.splitlines()
+        if res.returncode == 0 and len(lines) >= 3:
+            git_dir, common_dir, top = lines[:3]
+            if os.path.realpath(git_dir) != os.path.realpath(common_dir):
+                return os.path.basename(top.rstrip('/'))
+    except Exception:
+        pass
+    return ''
+
 def get_rtk_stats():
     db_path = os.path.expanduser('~/.local/share/rtk/history.db')
     if not os.path.exists(db_path):
@@ -78,11 +96,11 @@ def format_tokens(n):
         return f'{n / 1_000:.1f}k'
     return str(n)
 
-def make_bar(pct, width=8):
+def make_bar(pct, width=10):
     pct = max(0.0, min(100.0, pct))
     filled = int(round((pct / 100.0) * width))
     empty = width - filled
-    return '█' * filled + '░' * empty
+    return '▰' * filled + '▱' * empty
 
 def format_duration(seconds):
     if not seconds or seconds <= 0:
@@ -154,7 +172,7 @@ def main():
     if pct is None:
         pct = 0.0
 
-    bar = make_bar(pct, width=8)
+    bar = make_bar(pct, width=10)
     if pct < 50:
         bar_color = '[92m'
     elif pct < 80:
@@ -163,11 +181,11 @@ def main():
         bar_color = '[91m'
 
     if max_tokens:
-        ctx_str = f'{bar_color}[{bar}] {pct:.0f}%[0m [90m({format_tokens(used_tokens)}/{format_tokens(max_tokens)})[0m'
+        ctx_str = f'{DIMC}ctx[0m {bar_color}{bar} {pct:.0f}%[0m [90m({format_tokens(used_tokens)}/{format_tokens(max_tokens)})[0m'
     elif used_tokens:
-        ctx_str = f'{bar_color}[{bar}] {pct:.0f}%[0m [90m({format_tokens(used_tokens)})[0m'
+        ctx_str = f'{DIMC}ctx[0m {bar_color}{bar} {pct:.0f}%[0m [90m({format_tokens(used_tokens)})[0m'
     else:
-        ctx_str = f'{bar_color}[{bar}] {pct:.0f}%[0m'
+        ctx_str = f'{DIMC}ctx[0m {bar_color}{bar} {pct:.0f}%[0m'
 
     cwd = data.get('cwd') or data.get('workspace', {}).get('current_dir') or os.getcwd()
     vcs = data.get('vcs', {})
@@ -183,13 +201,17 @@ def main():
     if branch:
         dirty_flag = '[1;93m*[0m' if dirty else ''
         diff_flag = f' [36m{diff_str}[0m' if diff_str else ''
-        git_str = f'[35m⎇ {branch}[0m{dirty_flag}{diff_flag}'
+        git_str = f'[35m {branch}[0m{dirty_flag}{diff_flag}'
     else:
         git_str = ''
 
     home = os.path.expanduser('~')
     display_dir = cwd.replace(home, '~')
-    dir_str = f'[34m📁 {os.path.basename(cwd) or display_dir}[0m'
+    wt_name = get_worktree_name(cwd)
+    if wt_name:
+        dir_str = f'[36m🌳 {wt_name}[0m'
+    else:
+        dir_str = f'[34m📁 {os.path.basename(cwd) or display_dir}[0m'
 
     quota = data.get('quota')
     quota_5h_str = ''
@@ -205,7 +227,7 @@ def main():
             col_5h = get_color_for_pct(pct_5h)
             rem_sec_5h = q_5h.get('reset_in_seconds', 0)
             time_str = f' ⏳{format_duration(rem_sec_5h)}' if rem_sec_5h > 0 else ''
-            quota_5h_str = f'[1;36m⚡ 5h:[0m {col_5h}{pct_5h:.0f}%[0m{time_str}'
+            quota_5h_str = f'[90m⚡ 5h:[0m {col_5h}{pct_5h:.0f}%[0m{time_str}'
 
         if isinstance(q_wk, dict) and 'remaining_fraction' in q_wk:
             pct_wk = q_wk['remaining_fraction'] * 100.0
@@ -228,7 +250,7 @@ def main():
     items = [
         state_badge,
         f'🤖 {model_str}',
-        f'📊 {ctx_str}',
+        f'{ctx_str}',
         quota_5h_str,
         quota_wk_str,
         git_str,
@@ -237,7 +259,7 @@ def main():
     ]
 
     items = [it for it in items if it]
-    sep = ' [90m│[0m '
+    sep = ' [90m┃[0m '
 
     while items and len(strip_ansi(sep.join(items))) > term_cols:
         if rtk_str and rtk_str in items:
