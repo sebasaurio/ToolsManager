@@ -19,15 +19,15 @@ I use [StrategyQuant X](https://strategyquant.com) and MetaTrader 5 daily for sy
 
 | Tool | Type | Status | What it does |
 | --- | --- | --- | --- |
-| **SQX ResultsPlugins** | Plugin / HTML | Live | 18 single-file plugins that run inside the StrategyQuant X *Results* tab. Offline validation suite: yearly performance, real execution costs, drawdown anatomy, edge decay (IS/OOS), permutation tests, Monte Carlo and more. |
-| **Block Settings Generator** | Web | Live | Reads the `config.xml` from SQX's `BlockSettings.zip`, computes calibrated indicator ranges (power-law scale based on strategy mode and real volatility) and downloads a patched `.sqb` ready to import into AlgoWizard. |
-| **MetaTrader Analyzer** | Web | Live | Turns CSV exports (native or from StrategyQuant) into interactive dashboards: profit factor, win rate, drawdown, equity curves, Monte Carlo, risk of ruin, temporal heatmaps and MAE/MFE analysis. |
-| **SQX Organizer** | Desktop | MVP | Windows desktop app (Tauri) that organizes SQX strategies without moving physical files: virtual folders, collections, tags, Kanban status board, history and SHA-256 duplicate detection. |
+| [**SQX ResultsPlugins**](https://github.com/sebasaurio/SQXPlugins) | Plugin / HTML | Live | 18 single-file plugins that run inside the StrategyQuant X *Results* tab. Offline validation suite: yearly performance, real execution costs, drawdown anatomy, edge decay (IS/OOS), permutation tests, Monte Carlo and more. |
+| [**Block Settings Generator**](https://github.com/sebasaurio/BlockSettings) | Web | Live | Reads the `config.xml` from SQX's `BlockSettings.zip`, computes calibrated indicator ranges (power-law scale based on strategy mode and real volatility) and downloads a patched `.sqb` ready to import into AlgoWizard. |
+| [**MetaTrader Analyzer**](https://github.com/sebasaurio/MetatraderAnalysis) | Web | Live | Turns CSV exports (native or from StrategyQuant) into interactive dashboards: profit factor, win rate, drawdown, equity curves, Monte Carlo, risk of ruin, temporal heatmaps and MAE/MFE analysis. |
+| [**SQX Organizer**](https://github.com/sebasaurio/VirtualSQX) | Desktop | MVP | Windows desktop app (Tauri) that organizes SQX strategies without moving physical files: virtual folders, collections, tags, Kanban status board, history and SHA-256 duplicate detection. |
 | **TradeToTelegram** | Script / EA | Live | Full MT5 ↔ Telegram bridge: real-time position/order/balance notifications, daily summary, and remote commands from chat (`/posiciones`, `/estadisticas`, `/historial`, `/screenshot`). |
 | **SQXTools** | CLI / Python | Live | CLI toolkit: parses `.cfx` / `.sqb` files to JSON/YAML/Markdown, detects builder configuration inconsistencies, and more. |
-| **Antigravity Statusline** | Script / Python | Live | Zero-dependency statusline for Google Antigravity CLI with live quota, context window meter, Git branch and RTK metrics. |
+| [**Antigravity Statusline**](https://github.com/sebasaurio/antigravity-statusline) | Script / Python | Live | Zero-dependency statusline for Google Antigravity CLI with live quota, context window meter, Git branch and RTK metrics. |
 
-> Six of these live in their own repositories. The Antigravity Statusline is open source: [sebasaurio/antigravity-statusline](https://github.com/sebasaurio/antigravity-statusline).
+> Tools with a linked name have their source public on GitHub (MIT licensed). The remaining tools are not public yet.
 
 ## Screenshots
 
