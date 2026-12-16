@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trading Tools — Algo Trading Toolkit
 
-## Getting Started
+**A directory of the tools I build to design, calibrate, analyze and organize algorithmic trading strategies.**
 
-First, run the development server:
+[![Live demo](https://img.shields.io/badge/Live%20demo-tools--manager--eight.vercel.app-000?style=flat-square&logo=vercel&logoColor=white)](https://tools-manager-eight.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![MetaTrader Analyzer dashboard](public/screenshots/metatrader-analysis.png)
+
+## Why
+
+I use [StrategyQuant X](https://strategyquant.com) and MetaTrader 5 daily for systematic trading. Over time I built a set of utilities to fill the gaps in that workflow: calibrating block settings, reviewing trade history, notifying trades to Telegram, and organizing hundreds of generated strategies.
+
+**ToolsManager** is the single place that indexes them all — in Spanish and English, with status, stack, screenshots and metadata for each one.
+
+## The tools
+
+| Tool | Type | Status | What it does |
+| --- | --- | --- | --- |
+| **SQX ResultsPlugins** | Plugin / HTML | Live | 18 single-file plugins that run inside the StrategyQuant X *Results* tab. Offline validation suite: yearly performance, real execution costs, drawdown anatomy, edge decay (IS/OOS), permutation tests, Monte Carlo and more. |
+| **Block Settings Generator** | Web | Live | Reads the `config.xml` from SQX's `BlockSettings.zip`, computes calibrated indicator ranges (power-law scale based on strategy mode and real volatility) and downloads a patched `.sqb` ready to import into AlgoWizard. |
+| **MetaTrader Analyzer** | Web | Live | Turns CSV exports (native or from StrategyQuant) into interactive dashboards: profit factor, win rate, drawdown, equity curves, Monte Carlo, risk of ruin, temporal heatmaps and MAE/MFE analysis. |
+| **SQX Organizer** | Desktop | MVP | Windows desktop app (Tauri) that organizes SQX strategies without moving physical files: virtual folders, collections, tags, Kanban status board, history and SHA-256 duplicate detection. |
+| **TradeToTelegram** | Script / EA | Live | Full MT5 ↔ Telegram bridge: real-time position/order/balance notifications, daily summary, and remote commands from chat (`/posiciones`, `/estadisticas`, `/historial`, `/screenshot`). |
+| **SQXTools** | CLI / Python | Live | CLI toolkit: parses `.cfx` / `.sqb` files to JSON/YAML/Markdown, detects builder configuration inconsistencies, and more. |
+| **Antigravity Statusline** | Script / Python | Live | Zero-dependency statusline for Google Antigravity CLI with live quota, context window meter, Git branch and RTK metrics. |
+
+> Six of these live in their own repositories. The Antigravity Statusline is open source: [sebasaurio/antigravity-statusline](https://github.com/sebasaurio/antigravity-statusline).
+
+## Screenshots
+
+| Block Settings Generator | SQX Organizer |
+| --- | --- |
+| ![Block Settings Generator](public/screenshots/block-settings.png) | ![SQX Organizer](public/screenshots/sqx-organizer-1.png) |
+
+| TradeToTelegram | |
+| --- | --- |
+| ![TradeToTelegram](public/screenshots/trade-to-telegram-1.png) | ![TradeToTelegram](public/screenshots/trade-to-telegram-2.png) |
+
+## Features
+
+- **Bilingual ES / EN** — instant language toggle, every tool has localized copy.
+- **Dark / light theme.**
+- **Filterable tool cards** — filter by type (Web, Desktop, Script/CLI) and status (Live, Dev, MVP, WIP).
+- **Flow, comparison, roadmap and FAQ sections** explaining how the tools fit together.
+- **Screenshot lightbox** powered by `yet-another-react-lightbox`.
+- **Privacy first** — the tools run locally on your machine; the site is a static index and never receives your trading data.
+- **Auto-generated metadata** — `scripts/gen-tools-meta.py` pulls version, last update and changelog/README links from GitHub into `public/tools-meta.json`.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) + React 19 + TypeScript
+- [Tailwind CSS](https://tailwindcss.com) 4
+- Geist fonts via `next/font`
+- `yet-another-react-lightbox` for the screenshot gallery
+- Python scripts for metadata generation
+
+## Project structure
+
+```text
+app/                  Next.js App Router pages and layout
+components/           UI: ToolCard, FilterBar, CompareSection, FAQSection,
+                      FlowSection, RoadmapSection, Lang/Theme toggles, ...
+data/tools.ts         Single source of truth: the 7 tools and their copy
+public/
+  screenshots/        App screenshots used on the site and in this README
+  tools-meta.json     Generated metadata (version, dates, links)
+scripts/              Python helpers to generate tools metadata
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+```bash
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # eslint
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Adding or editing a tool
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit `data/tools.ts` — each entry defines slug, name, type, status, localized taglines/descriptions, stack, tags and optional links/screenshots. Then regenerate the metadata:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+python scripts/gen-tools-meta.py
+```
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE) © Sebastian Cardoza
