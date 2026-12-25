@@ -2,6 +2,10 @@ name: Generar tools-meta.json
 on:
   push:
     branches: [main]
+  pull_request:
+    paths:
+      - ".github/workflows/gen-tools-meta.yml"
+      - "scripts/build-tools-meta.py"
   workflow_dispatch:
 
 jobs:
@@ -17,18 +21,17 @@ jobs:
 
       - name: Clonar repos de herramientas
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # TOOLS_READ_TOKEN (opcional): token de solo lectura para los repos privados.
+          # Sin él se usa GITHUB_TOKEN, que solo alcanza los repos públicos.
+          GH_TOKEN: ${{ secrets.TOOLS_READ_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p tools-manager/repos
           for repo in SQXPlugins BlockSettings MetatraderAnalysis VirtualSQX SQXTools TradeToTelegram antigravity-statusline; do
             dir="tools-manager/repos/$repo"
-            if [ ! -d "$dir/.git" ]; then
-              echo "Clonando $repo..."
-              git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/sebasaurio/$repo.git" "$dir"
-            else
-              echo "Actualizando $repo..."
-              cd "$dir" && git pull --ff-only
+            echo "Clonando $repo..."
+            if ! git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/sebasaurio/$repo.git" "$dir"; then
+              echo "::warning::No se pudo clonar $repo (privado sin token de lectura). Se omite."
             fi
           done
           echo "Repos listos:" && ls tools-manager/repos
